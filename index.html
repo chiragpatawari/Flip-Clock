@@ -16,398 +16,159 @@
       --card-width: 100px;
       --card-height: 140px;
       --font-size: 88px;
-      --flip-speed: 0.24s;
     }
-
-    body[data-theme="obsidian"] {
-      --bg-style: radial-gradient(circle at center, #1f2026 0%, #101013 100%);
-      --card-bg: #222327;
-      --card-top: #2a2b31;
-      --text-color: #f0f0f5;
-      --muted-color: #8b8d98;
-      --hinge-color: #0d0d10;
-      --accent-bg: rgba(255, 255, 255, 0.14);
-    }
-
-    body[data-theme="midnight"] {
-      --bg-style: linear-gradient(135deg, #09152b 0%, #163059 100%);
-      --card-bg: #102342;
-      --card-top: #162e54;
-      --text-color: #e8f1ff;
-      --muted-color: #87a5d4;
-      --hinge-color: #071021;
-      --accent-bg: rgba(135, 165, 212, 0.22);
-    }
-
-    body[data-theme="forest"] {
-      --bg-style: linear-gradient(135deg, #0d1f18 0%, #1b3b2e 100%);
-      --card-bg: #142b22;
-      --card-top: #1b382d;
-      --text-color: #e8f5ee;
-      --muted-color: #86b39c;
-      --hinge-color: #08140f;
-      --accent-bg: rgba(134, 179, 156, 0.22);
-    }
-
-    body[data-theme="warm"] {
-      --bg-style: linear-gradient(135deg, #2b1810 0%, #4a281a 100%);
-      --card-bg: #361e14;
-      --card-top: #45271b;
-      --text-color: #fff2eb;
-      --muted-color: #cfa18c;
-      --hinge-color: #1c0f0a;
-      --accent-bg: rgba(207, 161, 140, 0.22);
-    }
-
-    body[data-theme="minimal-light"] {
-      --bg-style: linear-gradient(135deg, #e2e5ec 0%, #cfd4df 100%);
-      --card-bg: #ffffff;
-      --card-top: #f4f5f8;
-      --text-color: #1e2028;
-      --muted-color: #5e6270;
-      --hinge-color: #d6d9e2;
-      --accent-bg: rgba(30, 32, 40, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg-style);
-      color: var(--text-color);
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 100vh;
-      padding: 24px 16px;
-      transition: background 0.4s ease, color 0.3s ease;
-    }
-
-    /* Top Controls Bar */
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      z-index: 10;
-    }
-
-    .pill-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0, 0, 0, 0.22);
-      backdrop-filter: blur(8px);
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .pill-bar span {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted-color);
-      margin-right: 4px;
-    }
-
-    .mode-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted-color);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--accent-bg);
-      color: var(--text-color);
-    }
-
-    .theme-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .theme-btn.active {
-      border-color: #ffffff;
-      transform: scale(1.18);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
-    }
-
-    /* Main Clock Area */
-    .clock-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .mode-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--muted-color);
-    }
-
-    .clock {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .group {
-      display: flex;
-      gap: 8px;
-    }
-
-    .colon {
-      font-size: 56px;
-      font-weight: bold;
-      color: var(--muted-color);
-      padding-bottom: 10px;
-      opacity: 0.7;
-    }
-
-    .flip-card {
-      position: relative;
-      width: var(--card-width);
-      height: var(--card-height);
-      perspective: 600px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-      font-size: var(--font-size);
-      font-weight: 700;
-      line-height: var(--card-height);
-      text-align: center;
-      user-select: none;
-    }
-
-    .ampm-card {
-      width: 80px;
-      height: 90px;
-      font-size: 28px;
-      line-height: 90px;
-      margin-left: 6px;
-      letter-spacing: 1px;
-    }
-
-    .ampm-card.hidden {
-      display: none;
-    }
-
-    .top,
-    .bottom,
-    .flip-top,
-    .flip-bottom {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: 50%;
-      overflow: hidden;
-      background-color: var(--card-bg);
-      backface-visibility: hidden;
-    }
-
-    .top,
-    .flip-top {
-      top: 0;
-      border-top-left-radius: 10px;
-      border-top-right-radius: 10px;
-      background-color: var(--card-top);
-      border-bottom: 1px solid var(--hinge-color);
-    }
-
-    .bottom,
-    .flip-bottom {
-      bottom: 0;
-      border-bottom-left-radius: 10px;
-      border-bottom-right-radius: 10px;
-      line-height: 0;
-      border-top: 1px solid var(--hinge-color);
-    }
-
-    .flip-top {
-      z-index: 2;
-      transform-origin: bottom;
-    }
-
-    .flip-bottom {
-      z-index: 2;
-      transform-origin: top;
-      transform: rotateX(90deg);
-    }
-
-    .flip-card.flipping .flip-top {
-      animation: foldTop var(--flip-speed) ease-in forwards;
-    }
-
-    .flip-card.flipping .flip-bottom {
-      animation: unfoldBottom var(--flip-speed) ease-out var(--flip-speed) forwards;
-    }
-
-    @keyframes foldTop {
-      0% { transform: rotateX(0deg); }
-      100% { transform: rotateX(-90deg); }
-    }
-
-    @keyframes unfoldBottom {
-      0% { transform: rotateX(90deg); }
-      100% { transform: rotateX(0deg); }
-    }
-
-    .flip-card::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--hinge-color);
-      transform: translateY(-50%);
-      z-index: 5;
-    }
-
-    /* Action Buttons & Timer Inputs */
-    .action-panel {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      min-height: 92px;
-    }
-
-    .action-panel.hidden {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .timer-inputs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .timer-inputs.hidden {
-      display: none;
-    }
-
-    .timer-inputs input {
-      width: 64px;
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: var(--card-bg);
-      color: var(--text-color);
-      font-size: 16px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .timer-inputs label {
-      font-size: 12px;
-      color: var(--muted-color);
-      font-weight: 600;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .ctrl-btn {
-      background: var(--card-bg);
-      color: var(--text-color);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.96);
-    }
-
-    .ctrl-btn.primary {
-      background: #2e7d32;
-      color: #ffffff;
-      border-color: #388e3c;
-    }
-
-    .ctrl-btn.pause {
-      background: #c66900;
-      color: #ffffff;
-      border-color: #ef6c00;
-    }
-
-    footer {
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.6px;
-      color: var(--muted-color);
-      text-align: center;
-    }
-
-    footer strong {
-      color: var(--text-color);
-      font-weight: 700;
-    }
-
-    @media (max-width: 780px) {
-      :root {
-        --card-width: 60px;
-        --card-height: 88px;
-        --font-size: 52px;
-      }
-      .colon {
-        font-size: 36px;
-      }
-      .ampm-card {
-        width: 54px;
-        height: 60px;
-        font-size: 18px;
-        line-height: 60px;
-      }
-    }
+    body[data-theme="midnight"] { --bg-style: linear-gradient(135deg, #09152b, #163059); --card-bg: #102342; --card-top: #162e54; --text-color: #e8f1ff; --muted-color: #87a5d4; --hinge-color: #071021; }
+    body[data-theme="forest"] { --bg-style: linear-gradient(135deg, #0d1f18, #1b3b2e); --card-bg: #142b22; --card-top: #1b382d; --text-color: #e8f5ee; --muted-color: #86b39c; --hinge-color: #08140f; }
+    body[data-theme="warm"] { --bg-style: linear-gradient(135deg, #2b1810, #4a281a); --card-bg: #361e14; --card-top: #45271b; --text-color: #fff2eb; --muted-color: #cfa18c; --hinge-color: #1c0f0a; }
+    body[data-theme="minimal-light"] { --bg-style: linear-gradient(135deg, #e2e5ec, #cfd4df); --card-bg: #ffffff; --card-top: #f4f5f8; --text-color: #1e2028; --muted-color: #5e6270; --hinge-color: #d6d9e2; --accent-bg: rgba(30,32,40,0.12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-style); color: var(--text-color); font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 100vh; padding: 24px 16px; transition: background 0.4s; }
+    .top-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+    .pill-bar { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.25); padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); }
+    .pill-bar span { font-size: 12px; font-weight: 600; color: var(--muted-color); }
+    .mode-btn { background: transparent; border: none; color: var(--muted-color); font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+    .mode-btn.active { background: var(--accent-bg); color: var(--text-color); }
+    .theme-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; }
+    .theme-btn.active { border-color: #fff; transform: scale(1.18); }
+    .clock-wrapper { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .mode-label { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted-color); }
+    .clock { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .group { display: flex; gap: 8px; }
+    .colon { font-size: 56px; font-weight: bold; color: var(--muted-color); padding-bottom: 10px; opacity: 0.7; }
+    .flip-card { position: relative; width: var(--card-width); height: var(--card-height); perspective: 600px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); font-size: var(--font-size); font-weight: 700; line-height: var(--card-height); text-align: center; user-select: none; }
+    .ampm-card { width: 80px; height: 90px; font-size: 28px; line-height: 90px; margin-left: 6px; }
+    .ampm-card.hidden, .timer-inputs.hidden { display: none; }
+    .top, .bottom, .flip-top, .flip-bottom { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; background-color: var(--card-bg); backface-visibility: hidden; }
+    .top, .flip-top { top: 0; border-radius: 10px 10px 0 0; background-color: var(--card-top); border-bottom: 1px solid var(--hinge-color); }
+    .bottom, .flip-bottom { bottom: 0; border-radius: 0 0 10px 10px; line-height: 0; border-top: 1px solid var(--hinge-color); }
+    .flip-top { z-index: 2; transform-origin: bottom; }
+    .flip-bottom { z-index: 2; transform-origin: top; transform: rotateX(90deg); }
+    .flip-card.flipping .flip-top { animation: foldTop 0.24s ease-in forwards; }
+    .flip-card.flipping .flip-bottom { animation: unfoldBottom 0.24s ease-out 0.24s forwards; }
+    @keyframes foldTop { 0% { transform: rotateX(0deg); } 100% { transform: rotateX(-90deg); } }
+    @keyframes unfoldBottom { 0% { transform: rotateX(90deg); } 100% { transform: rotateX(0deg); } }
+    .flip-card::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: var(--hinge-color); transform: translateY(-50%); z-index: 5; }
+    .action-panel { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 90px; }
+    .action-panel.hidden { visibility: hidden; pointer-events: none; }
+    .timer-inputs { display: flex; align-items: center; gap: 8px; }
+    .timer-inputs input { width: 64px; padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: var(--card-bg); color: var(--text-color); font-size: 16px; font-weight: 700; text-align: center; }
+    .btn-row { display: flex; gap: 10px; }
+    .ctrl-btn { background: var(--card-bg); color: var(--text-color); border: 1px solid rgba(255,255,255,0.18); padding: 10px 22px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .ctrl-btn.primary { background: #2e7d32; color: #fff; }
+    .ctrl-btn.pause { background: #c66900; color: #fff; }
+    footer { font-size: 14px; color: var(--muted-color); text-align: center; }
+    footer strong { color: var(--text-color); }
+    @media (max-width: 780px) { :root { --card-width: 60px; --card-height: 88px; --font-size: 52px; } .colon { font-size: 36px; } .ampm-card { width: 54px; height: 60px; font-size: 18px; line-height: 60px; } }
   </style>
 </head>
 <body data-theme="obsidian">
-
-  <!-- Top Mode & Theme Controls -->
   <div class="top-controls">
     <div class="pill-bar">
       <button type="button" class="mode-btn active" onclick="switchMode('clock', this)">Clock</button>
       <button type="button" class="mode-btn" onclick="switchMode('stopwatch', this)">Stopwatch</button>
       <button type="button" class="mode-btn" onclick="switchMode('timer', this)">Timer</button>
     </div>
-
     <div class="pill-bar">
       <span>Theme:</span>
-      <button type="button" class="theme-btn active" onclick="setTheme('obsidian', this)" title="Obsidian Dark" style="background: #18191e;"></button>
-      <button type="button" class="theme-btn" onclick="setTheme('midnight', this)" title="Midnight Blue" style="background: #163059;"></button>
-      <button type="button" class="theme-btn" onclick="setTheme('forest', this)" title="Deep Forest" style="background: #1b3b2e;"></button>
-      <button type="button" class="theme-btn" onclick="setTheme('warm', this)" title="Warm Espresso" style="background: #4a281a;"></button>
-      <button type="button" class="theme-btn" onclick="setTheme('minimal-light', this)" title="Minimal Light" style="background: #e2e5ec;"></button>
+      <button type="button" class="theme-btn active" onclick="setTheme('obsidian', this)" style="background:#18191e;"></button>
+      <button type="button" class="theme-btn" onclick="setTheme('midnight', this)" style="background:#163059;"></button>
+      <button type="button" class="theme-btn" onclick="setTheme('forest', this)" style="background:#1b3b2e;"></button>
+      <button type="button" class="theme-btn" onclick="setTheme('warm', this)" style="background:#4a281a;"></button>
+      <button type="button" class="theme-btn" onclick="setTheme('minimal-light', this)" style="background:#e2e5ec;"></button>
     </div>
   </div>
-
+  <div class="clock-wrapper">
+    <div class="mode-label" id="modeLabel">Indian Standard Time (IST)</div>
+    <div class="clock">
+      <div class="group">
+        <div class="flip-card" id="h1"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+        <div class="flip-card" id="h2"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+      </div>
+      <div class="colon">:</div>
+      <div class="group">
+        <div class="flip-card" id="m1"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+        <div class="flip-card" id="m2"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+      </div>
+      <div class="colon">:</div>
+      <div class="group">
+        <div class="flip-card" id="s1"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+        <div class="flip-card" id="s2"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+      </div>
+      <div class="flip-card ampm-card" id="ampm"><div class="top">AM</div><div class="bottom">AM</div><div class="flip-top">AM</div><div class="flip-bottom">AM</div></div>
+    </div>
+    <div class="action-panel hidden" id="actionPanel">
+      <div class="timer-inputs hidden" id="timerInputs">
+        <input type="number" id="inHours" min="0" max="99" value="0" onchange="if(!isRunning)readTimerInputs()" /><span>H</span>
+        <input type="number" id="inMins" min="0" max="59" value="5" onchange="if(!isRunning)readTimerInputs()" /><span>M</span>
+        <input type="number" id="inSecs" min="0" max="59" value="0" onchange="if(!isRunning)readTimerInputs()" /><span>S</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="ctrl-btn primary" id="startStopBtn" onclick="toggleStartStop()">Start</button>
+        <button type="button" class="ctrl-btn" onclick="resetCounter()">Reset</button>
+      </div>
+    </div>
+  </div>
+  <footer>Published by <strong>Chirag Patawari</strong></footer>
+  <script>
+    var currentMode = "clock", isRunning = false, swSeconds = 0, timerSeconds = 300;
+    function flipTo(id, val) {
+      var el = document.getElementById(id);
+      if (!el || el.dataset.val === val) return;
+      var old = el.dataset.val !== undefined ? el.dataset.val : val;
+      el.dataset.val = val;
+      el.querySelector(".top").textContent = val;
+      el.querySelector(".bottom").textContent = old;
+      el.querySelector(".flip-top").textContent = old;
+      el.querySelector(".flip-bottom").textContent = val;
+      el.classList.remove("flipping"); void el.offsetWidth; el.classList.add("flipping");
+      setTimeout(function () { el.querySelector(".bottom").textContent = val; el.querySelector(".flip-top").textContent = val; el.classList.remove("flipping"); }, 480);
+    }
+    function renderDigits(h, m, s, ap) {
+      var hs = (h < 10 ? "0" : "") + h, ms = (m < 10 ? "0" : "") + m, ss = (s < 10 ? "0" : "") + s;
+      flipTo("h1", hs[0]); flipTo("h2", hs[1]); flipTo("m1", ms[0]); flipTo("m2", ms[1]); flipTo("s1", ss[0]); flipTo("s2", ss[1]);
+      if (ap) flipTo("ampm", ap);
+    }
+    function renderTotalSeconds(t) { renderDigits(Math.floor(t / 3600), Math.floor((t % 3600) / 60), t % 60, null); }
+    function updateLoop() {
+      if (currentMode === "clock") {
+        var d = new Date(), ist = new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 19800000);
+        var h = ist.getHours(), ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+        renderDigits(h, ist.getMinutes(), ist.getSeconds(), ap);
+      } else if (currentMode === "stopwatch" && isRunning) { swSeconds++; renderTotalSeconds(swSeconds); }
+      else if (currentMode === "timer" && isRunning && timerSeconds > 0) {
+        timerSeconds--; renderTotalSeconds(timerSeconds);
+        if (timerSeconds === 0) { isRunning = false; updateStartBtn(); document.getElementById("modeLabel").textContent = "Time's Up!"; }
+      }
+    }
+    function updateStartBtn() { var b = document.getElementById("startStopBtn"); b.textContent = isRunning ? "Pause" : "Start"; b.className = isRunning ? "ctrl-btn pause" : "ctrl-btn primary"; }
+    function switchMode(mode, btn) {
+      currentMode = mode; isRunning = false; updateStartBtn();
+      document.querySelectorAll(".mode-btn").forEach(function (b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      var ampm = document.getElementById("ampm"), panel = document.getElementById("actionPanel"), ti = document.getElementById("timerInputs"), lbl = document.getElementById("modeLabel");
+      if (mode === "clock") { lbl.textContent = "Indian Standard Time (IST)"; ampm.classList.remove("hidden"); panel.classList.add("hidden"); ti.classList.add("hidden"); updateLoop(); }
+      else if (mode === "stopwatch") { lbl.textContent = "Stopwatch"; ampm.classList.add("hidden"); panel.classList.remove("hidden"); ti.classList.add("hidden"); renderTotalSeconds(swSeconds); }
+      else { lbl.textContent = "Countdown Timer"; ampm.classList.add("hidden"); panel.classList.remove("hidden"); ti.classList.remove("hidden"); readTimerInputs(); }
+    }
+    function readTimerInputs() {
+      var h = Math.max(0, parseInt(document.getElementById("inHours").value, 10) || 0), m = Math.max(0, Math.min(59, parseInt(document.getElementById("inMins").value, 10) || 0)), s = Math.max(0, Math.min(59, parseInt(document.getElementById("inSecs").value, 10) || 0));
+      timerSeconds = h * 3600 + m * 60 + s; renderTotalSeconds(timerSeconds);
+    }
+    function toggleStartStop() {
+      if (currentMode === "timer" && !isRunning) { if (timerSeconds === 0) readTimerInputs(); if (timerSeconds === 0) return; document.getElementById("modeLabel").textContent = "Countdown Timer"; }
+      isRunning = !isRunning; updateStartBtn();
+    }
+    function resetCounter() {
+      isRunning = false; updateStartBtn();
+      if (currentMode === "stopwatch") { swSeconds = 0; renderTotalSeconds(0); }
+      else if (currentMode === "timer") { document.getElementById("modeLabel").textContent = "Countdown Timer"; readTimerInputs(); }
+    }
+    function setTheme(t, btn) {
+      document.body.setAttribute("data-theme", t);
+      document.querySelectorAll(".theme-btn").forEach(function (b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+    }
+    updateLoop(); setInterval(updateLoop, 1000);
+  </script>
+</body>
+</html>
