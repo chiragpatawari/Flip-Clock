@@ -360,3 +360,45 @@
       setTimeout(() => {
         card.bottom.textContent = newValue;
         card.flipTop.textContent = newValue;
+
+                card.el.classList.remove("flipping");
+      }, 500);
+    }
+
+    function updateISTClock() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const istDate = new Date(utcMs + 19800000);
+
+      let hours = istDate.getHours();
+      const minutes = istDate.getMinutes();
+      const seconds = istDate.getSeconds();
+      const period = hours >= 12 ? "PM" : "AM";
+
+      hours = hours % 12;
+      if (hours === 0) hours = 12;
+
+      const hStr = String(hours).padStart(2, "0");
+      const mStr = String(minutes).padStart(2, "0");
+      const sStr = String(seconds).padStart(2, "0");
+
+      flipTo("h1", hStr[0]);
+      flipTo("h2", hStr[1]);
+      flipTo("m1", mStr[0]);
+      flipTo("m2", mStr[1]);
+      flipTo("s1", sStr[0]);
+      flipTo("s2", sStr[1]);
+      flipTo("ampm", period);
+    }
+
+    function setTheme(theme, btn) {
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    updateISTClock();
+    setInterval(updateISTClock, 1000);
+  </script>
+</body>
+</html>
