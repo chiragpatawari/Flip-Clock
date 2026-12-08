@@ -109,8 +109,37 @@
     </div>
   </div>
   <footer>Published by <strong>Chirag Patawari</strong></footer>
-  <script>
-    var currentMode = "clock", isRunning = false, swSeconds = 0, timerSeconds = 300;
+    <script>
+    var currentMode = "clock", isRunning = false, swSeconds = 0, timerSeconds = 300, audioCtx = null, alarmLoop = null;
+    function unlockAudio() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        gain.gain.value = 0.0001;
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.01);
+      } catch (e) {}
+    }
+    function ringOnce() {
+      if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        [0, 0.25, 0.5].forEach(function (delay) {
+          var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(880, audioCtx.currentTime + delay);
+          gain.gain.setValueAtTime(0.4, audioCtx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + delay + 0.2);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + delay);
+          osc.stop(audioCtx.currentTime + delay + 0.2);
+        });
+      } catch (e) {}
+    }
+    function startAlarm() { stopAlarm(); ringOnce(); alarmLoop = setInterval(ringOnce, 1400); }
+    function stopAlarm() { if (alarmLoop) { clearInterval(alarmLoop); alarmLoop = null; } if (navigator.vibrate) navigator.vibrate(0); }
     function flipTo(id, val) {
       var el = document.getElementById(id);
       if (!el || el.dataset.val === val) return;
@@ -137,12 +166,12 @@
       } else if (currentMode === "stopwatch" && isRunning) { swSeconds++; renderTotalSeconds(swSeconds); }
       else if (currentMode === "timer" && isRunning && timerSeconds > 0) {
         timerSeconds--; renderTotalSeconds(timerSeconds);
-        if (timerSeconds === 0) { isRunning = false; updateStartBtn(); document.getElementById("modeLabel").textContent = "Time's Up!"; }
+        if (timerSeconds === 0) { isRunning = false; updateStartBtn(); document.getElementById("modeLabel").textContent = "Time's Up!"; startAlarm(); }
       }
     }
     function updateStartBtn() { var b = document.getElementById("startStopBtn"); b.textContent = isRunning ? "Pause" : "Start"; b.className = isRunning ? "ctrl-btn pause" : "ctrl-btn primary"; }
     function switchMode(mode, btn) {
-      currentMode = mode; isRunning = false; updateStartBtn();
+      stopAlarm(); currentMode = mode; isRunning = false; updateStartBtn();
       document.querySelectorAll(".mode-btn").forEach(function (b) { b.classList.remove("active"); });
       if (btn) btn.classList.add("active");
       var ampm = document.getElementById("ampm"), panel = document.getElementById("actionPanel"), ti = document.getElementById("timerInputs"), lbl = document.getElementById("modeLabel");
@@ -155,11 +184,12 @@
       timerSeconds = h * 3600 + m * 60 + s; renderTotalSeconds(timerSeconds);
     }
     function toggleStartStop() {
+      unlockAudio(); stopAlarm();
       if (currentMode === "timer" && !isRunning) { if (timerSeconds === 0) readTimerInputs(); if (timerSeconds === 0) return; document.getElementById("modeLabel").textContent = "Countdown Timer"; }
       isRunning = !isRunning; updateStartBtn();
     }
     function resetCounter() {
-      isRunning = false; updateStartBtn();
+      stopAlarm(); isRunning = false; updateStartBtn();
       if (currentMode === "stopwatch") { swSeconds = 0; renderTotalSeconds(0); }
       else if (currentMode === "timer") { document.getElementById("modeLabel").textContent = "Countdown Timer"; readTimerInputs(); }
     }
