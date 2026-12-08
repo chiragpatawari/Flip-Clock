@@ -18,13 +18,13 @@
       --flip-speed: 0.25s;
     }
 
-    /* Selectable Background Themes */
     body[data-theme="obsidian"] {
       --bg-style: radial-gradient(circle at center, #1f2026 0%, #101013 100%);
       --card-bg: #222327;
       --card-top: #2a2b31;
       --text-color: #f0f0f5;
       --muted-color: #8b8d98;
+      --hinge-color: #0d0d10;
     }
 
     body[data-theme="midnight"] {
@@ -33,6 +33,7 @@
       --card-top: #162e54;
       --text-color: #e8f1ff;
       --muted-color: #87a5d4;
+      --hinge-color: #071021;
     }
 
     body[data-theme="forest"] {
@@ -41,6 +42,7 @@
       --card-top: #1b382d;
       --text-color: #e8f5ee;
       --muted-color: #86b39c;
+      --hinge-color: #08140f;
     }
 
     body[data-theme="warm"] {
@@ -49,6 +51,7 @@
       --card-top: #45271b;
       --text-color: #fff2eb;
       --muted-color: #cfa18c;
+      --hinge-color: #1c0f0a;
     }
 
     body[data-theme="minimal-light"] {
@@ -79,16 +82,16 @@
       transition: background 0.4s ease, color 0.3s ease;
     }
 
-    /* Top Theme Selector */
     .top-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       background: rgba(0, 0, 0, 0.25);
       backdrop-filter: blur(8px);
-      padding: 8px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      z-index: 10;
     }
 
     .top-bar span {
@@ -96,29 +99,23 @@
       font-weight: 600;
       letter-spacing: 0.5px;
       color: var(--muted-color);
-      margin-right: 4px;
     }
 
     .theme-btn {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.4);
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .theme-btn:hover {
-      transform: scale(1.15);
     }
 
     .theme-btn.active {
       border-color: #ffffff;
       transform: scale(1.18);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
     }
 
-    /* Main Clock Area */
     .clock-wrapper {
       display: flex;
       flex-direction: column;
@@ -155,7 +152,6 @@
       opacity: 0.7;
     }
 
-    /* Individual Flip Card */
     .flip-card {
       position: relative;
       width: var(--card-width);
@@ -170,7 +166,6 @@
       user-select: none;
     }
 
-    /* AM / PM Badge Card */
     .ampm-card {
       width: 82px;
       height: 92px;
@@ -191,7 +186,6 @@
       overflow: hidden;
       background-color: var(--card-bg);
       backface-visibility: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     .top,
@@ -253,7 +247,6 @@
       z-index: 5;
     }
 
-    /* Footer Credit */
     footer {
       font-size: 14px;
       font-weight: 500;
@@ -267,7 +260,6 @@
       font-weight: 700;
     }
 
-    /* Responsive Scaling for Smaller Screens */
     @media (max-width: 780px) {
       :root {
         --card-width: 64px;
@@ -288,48 +280,36 @@
 </head>
 <body data-theme="obsidian">
 
-  <!-- Background Theme Switcher -->
   <div class="top-bar">
     <span>Background:</span>
-    <button class="theme-btn active" data-set-theme="obsidian" title="Obsidian Dark" style="background: #18191e;"></button>
-    <button class="theme-btn" data-set-theme="midnight" title="Midnight Blue" style="background: #163059;"></button>
-    <button class="theme-btn" data-set-theme="forest" title="Deep Forest" style="background: #1b3b2e;"></button>
-    <button class="theme-btn" data-set-theme="warm" title="Warm Espresso" style="background: #4a281a;"></button>
-    <button class="theme-btn" data-set-theme="minimal-light" title="Minimal Light" style="background: #e2e5ec;"></button>
+    <button type="button" class="theme-btn active" onclick="setTheme('obsidian', this)" title="Obsidian Dark" style="background: #18191e;"></button>
+    <button type="button" class="theme-btn" onclick="setTheme('midnight', this)" title="Midnight Blue" style="background: #163059;"></button>
+    <button type="button" class="theme-btn" onclick="setTheme('forest', this)" title="Deep Forest" style="background: #1b3b2e;"></button>
+    <button type="button" class="theme-btn" onclick="setTheme('warm', this)" title="Warm Espresso" style="background: #4a281a;"></button>
+    <button type="button" class="theme-btn" onclick="setTheme('minimal-light', this)" title="Minimal Light" style="background: #e2e5ec;"></button>
   </div>
 
-  <!-- Main Clock -->
   <div class="clock-wrapper">
     <div class="timezone-label">Indian Standard Time (IST)</div>
     <div class="clock">
-      <!-- Hours -->
       <div class="group">
-        <div class="flip-card" id="h1"></div>
-        <div class="flip-card" id="h2"></div>
+        <div class="flip-card" id="h1"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+        <div class="flip-card" id="h2"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
       </div>
-
       <div class="colon">:</div>
-
-      <!-- Minutes -->
       <div class="group">
-        <div class="flip-card" id="m1"></div>
-        <div class="flip-card" id="m2"></div>
+        <div class="flip-card" id="m1"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+        <div class="flip-card" id="m2"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
       </div>
-
       <div class="colon">:</div>
-
-      <!-- Seconds -->
       <div class="group">
-        <div class="flip-card" id="s1"></div>
-        <div class="flip-card" id="s2"></div>
+        <div class="flip-card" id="s1"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
+        <div class="flip-card" id="s2"><div class="top">0</div><div class="bottom">0</div><div class="flip-top">0</div><div class="flip-bottom">0</div></div>
       </div>
-
-      <!-- AM / PM Badge -->
-      <div class="flip-card ampm-card" id="ampm"></div>
+      <div class="flip-card ampm-card" id="ampm"><div class="top">AM</div><div class="bottom">AM</div><div class="flip-top">AM</div><div class="flip-bottom">AM</div></div>
     </div>
   </div>
 
-  <!-- Publisher Credit -->
   <footer>
     Published by <strong>Chirag Patawari</strong>
   </footer>
@@ -340,13 +320,6 @@
 
     cardIds.forEach((id) => {
       const el = document.getElementById(id);
-      const initialText = id === "ampm" ? "AM" : "0";
-      el.innerHTML = `
-        <div class="top">${initialText}</div>
-        <div class="bottom">${initialText}</div>
-        <div class="flip-top">${initialText}</div>
-        <div class="flip-bottom">${initialText}</div>
-      `;
       cards[id] = {
         el,
         top: el.querySelector(".top"),
@@ -359,6 +332,7 @@
 
     function flipTo(id, newValue) {
       const card = cards[id];
+      if (!card) return;
 
       if (card.currentValue === null) {
         card.currentValue = newValue;
@@ -386,12 +360,3 @@
       setTimeout(() => {
         card.bottom.textContent = newValue;
         card.flipTop.textContent = newValue;
-        card.el.classList.remove("flipping");
-      }, 500);
-    }
-
-    function updateISTClock() {
-      const now = new Date();
-
-      // Always extract 12-hour time locked to Asia/Kolkata (IST)
-
