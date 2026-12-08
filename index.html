@@ -102,10 +102,12 @@
         <input type="number" id="inMins" min="0" max="59" value="5" onchange="if(!isRunning)readTimerInputs()" /><span>M</span>
         <input type="number" id="inSecs" min="0" max="59" value="0" onchange="if(!isRunning)readTimerInputs()" /><span>S</span>
       </div>
-      <div class="btn-row">
-        <button type="button" class="ctrl-btn primary" id="startStopBtn" onclick="toggleStartStop()">Start</button>
-        <button type="button" class="ctrl-btn" onclick="resetCounter()">Reset</button>
-      </div>
+   <div class="btn-row">
+     <button type="button" class="ctrl-btn primary" id="startStopBtn" onclick="toggleStartStop()">Start</button>
+     <button type="button" class="ctrl-btn" onclick="resetCounter()">Reset</button>
+     <button type="button" class="ctrl-btn" id="stopAlarmBtn" onclick="stopAlarm()" style="display:none;background:#c62828;color:#fff;">Stop Alarm</button>
+   </div>
+      
     </div>
   </div>
   <footer>Published by <strong>Chirag Patawari</strong></footer>
@@ -138,8 +140,8 @@
         });
       } catch (e) {}
     }
-    function startAlarm() { stopAlarm(); ringOnce(); alarmLoop = setInterval(ringOnce, 1400); }
-    function stopAlarm() { if (alarmLoop) { clearInterval(alarmLoop); alarmLoop = null; } if (navigator.vibrate) navigator.vibrate(0); }
+     function startAlarm() { stopAlarm(); var b = document.getElementById("stopAlarmBtn"); if (b) b.style.display = "inline-block"; ringOnce(); alarmLoop = setInterval(ringOnce, 1400); }
+ function stopAlarm() { if (alarmLoop) { clearInterval(alarmLoop); alarmLoop = null; } if (navigator.vibrate) navigator.vibrate(0); var b = document.getElementById("stopAlarmBtn"); if (b) b.style.display = "none"; }
     function flipTo(id, val) {
       var el = document.getElementById(id);
       if (!el || el.dataset.val === val) return;
